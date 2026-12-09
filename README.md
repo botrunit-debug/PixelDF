@@ -47,7 +47,7 @@
 ```text
 app/src/main/java/com/example/
 ├── data/          # Room entities/DAO, project repository, preferences, shapes/stickers/quotes/styles
-├── engine/        # FontFormatImporter (WOFF/TTF/OTF/TTC/ZIP), ShapeBuilderEngine, AiFormatCodec, SvgExporter, VectorPathUtils, StudioAssetCache
+├── engine/        # FontFormatImporter (WOFF/TTF/OTF/TTC/ZIP), ShapeBuilderEngine, AiFormatCodec, SvgExporter, VectorPathUtils
 ├── model/         # Document, layer, bezier node, style, tool, and UI models
 ├── ui/
 │   ├── canvas/    # Interactive vector canvas & gesture/pen/shape-builder rendering
