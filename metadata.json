@@ -1,0 +1,6 @@
+{
+  "name": "PixelDF",
+  "description": "Mobile-first graphic design, vector illustration, and typography studio with Bezier curves, curved/3D text, clipping masks, .PLP projects, and SVG/PNG/JPG/PDF export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
