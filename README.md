@@ -16,12 +16,13 @@
 - **Long-Press Drag Reordering**: Hold and drag any text, image, shape, sticker, or vector path layer up/down to change z-order with haptic feedback.
 - **Per-Layer Controls**: Lock, Rename/Edit, Hide/Show, Delete, Duplicate, Opacity, Clipping Masks, Blend Modes, Multi-Select, and Merge.
 
-### 3. Typography & Universal Font Picker
-- **Categorized Font Browser**: Live editable & selectable preview header, **FONTS / MY FONTS / RECENT** tabs, dark category banners (*Basic*, *Display & Poster*, *Handwriting & Script*, *Modern & Multilingual*), and bundled typefaces rendered live per row.
+### 3. Typography & Universal Font Picker (100 Bundled Fonts)
+- **60 Free Unicode Bangla + 40 Free English Fonts**: Includes **All (100) | Bangla (60) | English (40)** language filter tabs, live Bangla glyph preview, and **FONTS / MY FONTS / RECENT** tabs with dark category banners.
 - **Multi-Format Font Support**: Import single fonts, multiple files, `.zip` font packs, or entire folders supporting `.ttf`, `.otf`, `.ttc`, `.otc`, `.woff` (built-in WOFF 1.0 → SFNT decoder), and `.dfont`.
-- **Advanced Text Styling**: Size, alignment, letter spacing, line spacing, curved/bending text, background box with padding & corner radius, stroke, shadow, texture fills, 3D text & perspective, and quick quotes.
+- **Advanced Text Styling**: Size, alignment, Bold, Italic, **Underline (`U`)**, **Text Padding**, letter & line spacing, curved/bending text, background box with corner radius, stroke, shadow, emboss, 3D shadow, texture fills, 3D rotate/perspective, and **Bangla + English Quotes**.
 
-### 4. Vector Drawing, Bezier Pen & Shape Builder
+### 4. Vector Drawing, Bezier Pen, Templates & Stickers
+- **12 Starter Presets & 12 Text Styles**: Includes *Default*, *THIN*, *Keep Calm*, *3D Text*, *Meme*, *Curved*, *Reflection*, *Shiny*, *Simple*, *Craft Emblem*, *Neon Quote*, and *Sunset*, plus **16 Procedural Vector Stickers** and **14 Background Presets**.
 - **Illustrator-Style Bezier Pen Tool**: Corner, Smooth, Symmetric, and Asymmetric anchor joins, live rubber-band curve preview, 45°/90° angle constraint, handle symmetry toggle, midpoint node insertion, path splitting, open-path joining, smooth path tool, path eraser, and raw SVG path data view.
 - **Interactive Shape Builder**: Detects overlapping closed path intersections and regions so you can drag across regions to merge (`UNION`), delete (`SUBTRACT`), or recolor individual faces, plus Boolean operations (`Union`, `Subtract`, `Intersect`, `Exclude`) and photo-to-vector tracing.
 
@@ -47,7 +48,7 @@
 ```text
 app/src/main/java/com/example/
 ├── data/          # Room entities/DAO, project repository, preferences, shapes/stickers/quotes/styles
-├── engine/        # FontFormatImporter (WOFF/TTF/OTF/TTC/ZIP), ShapeBuilderEngine, AiFormatCodec, SvgExporter, VectorPathUtils
+├── engine/        # FontFormatImporter (WOFF/TTF/OTF/TTC/ZIP), ShapeBuilderEngine, AiFormatCodec, SvgExporter, VectorPathUtils, StudioAssetCache
 ├── model/         # Document, layer, bezier node, style, tool, and UI models
 ├── ui/
 │   ├── canvas/    # Interactive vector canvas & gesture/pen/shape-builder rendering
@@ -60,7 +61,7 @@ app/src/main/java/com/example/
 
 ## Building & Testing
 
-- **Minimum SDK**: 24 | **Target / Compile SDK**: 36 | **Version**: `1.0.1` (`versionCode = 2`)
+- **Minimum SDK**: 24 | **Target / Compile SDK**: 36 | **Version**: `1.0.2` (`versionCode = 3`)
 - **Build Debug APK**:
   ```bash
   ./gradlew :app:assembleDebug

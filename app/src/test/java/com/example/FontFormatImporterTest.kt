@@ -86,4 +86,20 @@ class FontFormatImporterTest {
         val bad = "NOT_A_WOFF_FONT_AT_ALL_01234567890123456789012345".toByteArray()
         assertNull(FontFormatImporter.decodeWoff1ToSfnt(bad))
     }
+
+    @Test
+    fun builtInFonts_containsExactly60BanglaAnd40EnglishUniqueFonts() {
+        val english = com.example.engine.StudioAssetCache.builtInEnglishFonts()
+        val bangla = com.example.engine.StudioAssetCache.builtInBanglaFonts()
+        val all = com.example.engine.StudioAssetCache.builtInFonts()
+
+        assertEquals(40, english.size)
+        assertEquals(60, bangla.size)
+        assertEquals(100, all.size)
+
+        assertEquals(100, all.map { it.id }.toSet().size)
+        assertEquals(100, all.map { it.assetFontPath ?: it.id }.toSet().size)
+        assertTrue(english.all { it.resFontId != null && !it.category.startsWith("Bangla") })
+        assertTrue(bangla.all { it.category.startsWith("Bangla") && (it.resFontId != null || it.assetFontPath?.startsWith("asset:fonts/bangla/") == true) })
+    }
 }

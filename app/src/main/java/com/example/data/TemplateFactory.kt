@@ -27,6 +27,12 @@ object TemplateFactory {
         defaultStudioCard(),
         thinMinimal(),
         keepCalmPoster(),
+        threeDGoldPreset(),
+        memePoster(),
+        curvedBadgePreset(),
+        reflectionShowcase(),
+        shinyPoster(),
+        simpleTeal(),
         craftEmblem(),
         neonPoster(),
         minimalLandscape()
@@ -365,6 +371,231 @@ object TemplateFactory {
                     fillMode = FillMode.SOLID,
                     fillColor = 0xFF2B2D42,
                     strokeColor = null
+                )
+            )
+        )
+    )
+
+    fun threeDGoldPreset(): VectorDocument = VectorDocument(
+        id = "template_3d_gold",
+        title = "3D Text",
+        artboardWidth = 1080f,
+        artboardHeight = 1080f,
+        artboardBackgroundArgb = 0xFF263238,
+        artboardGradientEndArgb = 0xFF0F172A,
+        artboardRadialBg = true,
+        effects = CanvasEffects(vignette = 0.35f),
+        elements = listOf(
+            VectorElement(
+                name = "3D Text",
+                type = ShapeType.TEXT,
+                x = 205f,
+                y = 565f,
+                text = "3D TEXT",
+                fontSize = 148f,
+                textBold = true,
+                customFontPath = "anton",
+                customFontName = "Anton-Regular",
+                textDepth3D = 16f,
+                textDepth3DColor = 0xFF5C3A06,
+                style = VectorStyle(
+                    fillMode = FillMode.LINEAR_GRADIENT,
+                    fillColor = 0xFFFFE082,
+                    gradientEndColor = 0xFFD97706,
+                    gradientAngle = 90f,
+                    strokeColor = 0xFFFFF8E1,
+                    strokeWidth = 3f,
+                    embossEnabled = true,
+                    embossIntensity = 0.85f,
+                    shadow3dEnabled = true,
+                    shadow3dOffsetY = 34f,
+                    dropShadow = true,
+                    shadowRadius = 20f
+                )
+            )
+        )
+    )
+
+    fun memePoster(): VectorDocument = VectorDocument(
+        id = "template_meme_classic",
+        title = "Meme",
+        artboardWidth = 1080f,
+        artboardHeight = 1080f,
+        artboardBackgroundArgb = 0xFF334155,
+        artboardGradientEndArgb = 0xFF1E293B,
+        elements = listOf(
+            VectorElement(
+                name = "Top Meme Text",
+                type = ShapeType.TEXT,
+                x = 185f,
+                y = 200f,
+                text = "TOP TEXT",
+                fontSize = 128f,
+                textBold = true,
+                customFontPath = "anton",
+                customFontName = "Anton-Regular",
+                style = VectorStyle(
+                    fillMode = FillMode.SOLID,
+                    fillColor = 0xFFFFFFFF,
+                    strokeColor = 0xFF000000,
+                    strokeWidth = 10f
+                )
+            ),
+            VectorElement(
+                name = "Bottom Meme Text",
+                type = ShapeType.TEXT,
+                x = 125f,
+                y = 920f,
+                text = "BOTTOM TEXT",
+                fontSize = 128f,
+                textBold = true,
+                customFontPath = "anton",
+                customFontName = "Anton-Regular",
+                style = VectorStyle(
+                    fillMode = FillMode.SOLID,
+                    fillColor = 0xFFFFFFFF,
+                    strokeColor = 0xFF000000,
+                    strokeWidth = 10f
+                )
+            )
+        )
+    )
+
+    fun curvedBadgePreset(): VectorDocument = VectorDocument(
+        id = "template_curved_badge",
+        title = "Curved",
+        artboardWidth = 1080f,
+        artboardHeight = 1080f,
+        artboardBackgroundArgb = 0xFF1E1B4B,
+        artboardGradientEndArgb = 0xFF312E81,
+        artboardRadialBg = true,
+        elements = listOf(
+            VectorElement(
+                name = "Badge Ring",
+                type = ShapeType.ELLIPSE,
+                x = 220f,
+                y = 220f,
+                width = 640f,
+                height = 640f,
+                style = VectorStyle(
+                    fillMode = FillMode.NONE,
+                    strokeColor = 0xFF38BDF8,
+                    strokeWidth = 12f
+                )
+            ),
+            VectorElement(
+                name = "Curved Headline",
+                type = ShapeType.TEXT,
+                x = 230f,
+                y = 430f,
+                text = "PIXELDF STUDIO",
+                fontSize = 78f,
+                textBold = true,
+                textCurveAmount = 68f,
+                customFontPath = "righteous",
+                customFontName = "Righteous-Regular",
+                style = VectorStyle(
+                    fillMode = FillMode.SOLID,
+                    fillColor = 0xFFF8FAFC,
+                    strokeColor = null,
+                    dropShadow = true
+                )
+            )
+        )
+    )
+
+    fun reflectionShowcase(): VectorDocument = VectorDocument(
+        id = "template_reflection",
+        title = "Reflection",
+        artboardWidth = 1080f,
+        artboardHeight = 1080f,
+        artboardBackgroundArgb = 0xFF0F172A,
+        artboardGradientEndArgb = 0xFF1E293B,
+        elements = listOf(
+            VectorElement(
+                name = "Gloss Reflection",
+                type = ShapeType.TEXT,
+                x = 220f,
+                y = 510f,
+                text = "REFLECT",
+                fontSize = 132f,
+                textBold = true,
+                customFontPath = "montserrat",
+                customFontName = "Montserrat-Regular",
+                style = VectorStyle(
+                    fillMode = FillMode.LINEAR_GRADIENT,
+                    fillColor = 0xFF38BDF8,
+                    gradientEndColor = 0xFFA855F7,
+                    gradientAngle = 45f,
+                    strokeColor = null,
+                    reflectionEnabled = true,
+                    reflectionOpacity = 0.45f,
+                    reflectionGap = 14f
+                )
+            )
+        )
+    )
+
+    fun shinyPoster(): VectorDocument = VectorDocument(
+        id = "template_shiny_metallic",
+        title = "Shiny",
+        artboardWidth = 1080f,
+        artboardHeight = 1080f,
+        artboardBackgroundArgb = 0xFF18181B,
+        artboardGradientEndArgb = 0xFF27272A,
+        artboardRadialBg = true,
+        elements = listOf(
+            VectorElement(
+                name = "Metallic Shine",
+                type = ShapeType.TEXT,
+                x = 260f,
+                y = 560f,
+                text = "SHINY",
+                fontSize = 152f,
+                textBold = true,
+                customFontPath = "cinzel",
+                customFontName = "Cinzel-Regular",
+                style = VectorStyle(
+                    fillMode = FillMode.SOLID,
+                    fillColor = 0xFFE2E8F0,
+                    strokeColor = 0xFF64748B,
+                    strokeWidth = 3f,
+                    embossEnabled = true,
+                    embossIntensity = 0.9f,
+                    textureId = "preset:brushed_metal",
+                    dropShadow = true,
+                    shadowRadius = 22f
+                )
+            )
+        )
+    )
+
+    fun simpleTeal(): VectorDocument = VectorDocument(
+        id = "template_simple_teal",
+        title = "Simple",
+        artboardWidth = 1080f,
+        artboardHeight = 1080f,
+        artboardBackgroundArgb = 0xFF0D9488,
+        artboardGradientEndArgb = 0xFF115E59,
+        artboardRadialBg = true,
+        elements = listOf(
+            VectorElement(
+                name = "Simple Subtitle",
+                type = ShapeType.TEXT,
+                x = 300f,
+                y = 560f,
+                text = "SIMPLE",
+                fontSize = 136f,
+                textBold = false,
+                textLetterSpacing = 1.8f,
+                customFontPath = "poppins",
+                customFontName = "Poppins-Regular",
+                style = VectorStyle(
+                    fillMode = FillMode.SOLID,
+                    fillColor = 0xFFFFFFFF,
+                    strokeColor = null,
+                    dropShadow = true,
+                    shadowRadius = 10f
                 )
             )
         )

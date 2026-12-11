@@ -390,40 +390,193 @@ object StudioAssetCache {
         return bmp
     }
 
-    fun builtInFonts(): List<InstalledFont> = listOf(
-        // Basic (matches PixelLab Basic font showcase)
+    private val bundledResFontMap: Map<String, Int> by lazy {
+        mapOf(
+            // English Google Fonts (40)
+            "abeezee" to R.font.abeezee,
+            "abril_fatface" to R.font.abril_fatface,
+            "alegreya_sans_sc" to R.font.alegreya_sans_sc,
+            "alfa_slab_one" to R.font.alfa_slab_one,
+            "amaranth" to R.font.amaranth,
+            "amaranth_bold" to R.font.amaranth,
+            "anton" to R.font.anton,
+            "autour_one" to R.font.autour_one,
+            "bangers" to R.font.bangers,
+            "bebas_neue" to R.font.bebas_neue,
+            "black_ops_one" to R.font.black_ops_one,
+            "boogaloo" to R.font.boogaloo,
+            "caveat" to R.font.caveat,
+            "cinzel" to R.font.cinzel,
+            "comfortaa" to R.font.comfortaa,
+            "dancing_script" to R.font.dancing_script,
+            "fira_code" to R.font.fira_code,
+            "fredoka" to R.font.fredoka,
+            "great_vibes" to R.font.great_vibes,
+            "inter" to R.font.inter,
+            "mono" to R.font.jetbrains_mono,
+            "jetbrains_mono" to R.font.jetbrains_mono,
+            "lato" to R.font.lato,
+            "lobster" to R.font.lobster,
+            "merriweather" to R.font.merriweather,
+            "montserrat" to R.font.montserrat,
+            "nunito" to R.font.nunito,
+            "open_sans" to R.font.open_sans,
+            "orbitron" to R.font.orbitron,
+            "oswald" to R.font.oswald,
+            "pacifico" to R.font.pacifico,
+            "permanent_marker" to R.font.permanent_marker,
+            "playfair_display" to R.font.playfair_display,
+            "jakarta" to R.font.plus_jakarta_sans,
+            "plus_jakarta_sans" to R.font.plus_jakarta_sans,
+            "poppins" to R.font.poppins,
+            "raleway" to R.font.raleway,
+            "righteous" to R.font.righteous,
+            "roboto" to R.font.roboto,
+            "russo_one" to R.font.russo_one,
+            "sacramento" to R.font.sacramento,
+            "satisfy" to R.font.satisfy,
+            "grotesk" to R.font.space_grotesk,
+            "space_grotesk" to R.font.space_grotesk,
+            // Bangla Google Fonts (9)
+            "anek_bangla" to R.font.anek_bangla,
+            "atma" to R.font.atma,
+            "baloo_da_2" to R.font.baloo_da_2,
+            "galada" to R.font.galada,
+            "hind_siliguri" to R.font.hind_siliguri,
+            "mina" to R.font.mina,
+            "noto_sans_bengali" to R.font.noto_sans_bengali,
+            "noto_serif_bengali" to R.font.noto_serif_bengali,
+            "tiro_bangla" to R.font.tiro_bangla
+        )
+    }
+
+    fun builtInEnglishFonts(): List<InstalledFont> = listOf(
+        // Basic (16)
         InstalledFont(id = "abeezee", displayName = "ABeeZee-Regular", category = "Basic", resFontId = R.font.abeezee),
         InstalledFont(id = "abril_fatface", displayName = "AbrilFatface-Regular", category = "Basic", resFontId = R.font.abril_fatface),
         InstalledFont(id = "alegreya_sans_sc", displayName = "AlegreyaSansSC-Regular", category = "Basic", resFontId = R.font.alegreya_sans_sc),
-        InstalledFont(id = "amaranth_bold", displayName = "Amaranth-Bold", category = "Basic", boldVariant = true, resFontId = R.font.amaranth),
         InstalledFont(id = "amaranth", displayName = "Amaranth-Regular", category = "Basic", resFontId = R.font.amaranth),
         InstalledFont(id = "autour_one", displayName = "AutourOne-Regular", category = "Basic", resFontId = R.font.autour_one),
         InstalledFont(id = "boogaloo", displayName = "Boogaloo-Regular", category = "Basic", resFontId = R.font.boogaloo),
-        InstalledFont(id = "roboto", displayName = "Roboto-Regular", category = "Basic", resFontId = R.font.roboto),
-        InstalledFont(id = "poppins", displayName = "Poppins-Regular", category = "Basic", resFontId = R.font.poppins),
+        InstalledFont(id = "comfortaa", displayName = "Comfortaa-Regular", category = "Basic", resFontId = R.font.comfortaa),
+        InstalledFont(id = "fredoka", displayName = "Fredoka-Regular", category = "Basic", resFontId = R.font.fredoka),
+        InstalledFont(id = "inter", displayName = "Inter-Regular", category = "Basic", resFontId = R.font.inter),
+        InstalledFont(id = "lato", displayName = "Lato-Regular", category = "Basic", resFontId = R.font.lato),
         InstalledFont(id = "montserrat", displayName = "Montserrat-Regular", category = "Basic", resFontId = R.font.montserrat),
-        InstalledFont(id = "sans", displayName = "Modern Sans", category = "Basic"),
-        InstalledFont(id = "serif", displayName = "Editorial Serif", category = "Basic"),
+        InstalledFont(id = "nunito", displayName = "Nunito-Regular", category = "Basic", resFontId = R.font.nunito),
+        InstalledFont(id = "open_sans", displayName = "OpenSans-Regular", category = "Basic", resFontId = R.font.open_sans),
+        InstalledFont(id = "poppins", displayName = "Poppins-Regular", category = "Basic", resFontId = R.font.poppins),
+        InstalledFont(id = "raleway", displayName = "Raleway-Regular", category = "Basic", resFontId = R.font.raleway),
+        InstalledFont(id = "roboto", displayName = "Roboto-Regular", category = "Basic", resFontId = R.font.roboto),
 
-        // Display & Poster
-        InstalledFont(id = "bebas_neue", displayName = "BebasNeue-Regular", category = "Display & Poster", resFontId = R.font.bebas_neue),
-        InstalledFont(id = "oswald", displayName = "Oswald-Regular", category = "Display & Poster", resFontId = R.font.oswald),
+        // Display & Poster (12)
+        InstalledFont(id = "alfa_slab_one", displayName = "AlfaSlabOne-Regular", category = "Display & Poster", resFontId = R.font.alfa_slab_one),
         InstalledFont(id = "anton", displayName = "Anton-Regular", category = "Display & Poster", resFontId = R.font.anton),
-        InstalledFont(id = "righteous", displayName = "Righteous-Regular", category = "Display & Poster", resFontId = R.font.righteous),
+        InstalledFont(id = "bangers", displayName = "Bangers-Regular", category = "Display & Poster", resFontId = R.font.bangers),
+        InstalledFont(id = "bebas_neue", displayName = "BebasNeue-Regular", category = "Display & Poster", resFontId = R.font.bebas_neue),
+        InstalledFont(id = "black_ops_one", displayName = "BlackOpsOne-Regular", category = "Display & Poster", resFontId = R.font.black_ops_one),
+        InstalledFont(id = "cinzel", displayName = "Cinzel-Regular", category = "Display & Poster", resFontId = R.font.cinzel),
+        InstalledFont(id = "merriweather", displayName = "Merriweather-Regular", category = "Display & Poster", resFontId = R.font.merriweather),
+        InstalledFont(id = "orbitron", displayName = "Orbitron-Regular", category = "Display & Poster", resFontId = R.font.orbitron),
+        InstalledFont(id = "oswald", displayName = "Oswald-Regular", category = "Display & Poster", resFontId = R.font.oswald),
         InstalledFont(id = "playfair_display", displayName = "PlayfairDisplay-Regular", category = "Display & Poster", resFontId = R.font.playfair_display),
+        InstalledFont(id = "righteous", displayName = "Righteous-Regular", category = "Display & Poster", resFontId = R.font.righteous),
+        InstalledFont(id = "russo_one", displayName = "RussoOne-Regular", category = "Display & Poster", resFontId = R.font.russo_one),
 
-        // Handwriting & Brush
-        InstalledFont(id = "pacifico", displayName = "Pacifico-Regular", category = "Handwriting & Script", resFontId = R.font.pacifico),
-        InstalledFont(id = "lobster", displayName = "Lobster-Regular", category = "Handwriting & Script", resFontId = R.font.lobster),
-        InstalledFont(id = "dancing_script", displayName = "DancingScript-Regular", category = "Handwriting & Script", resFontId = R.font.dancing_script),
+        // Handwriting & Script (8)
         InstalledFont(id = "caveat", displayName = "Caveat-Regular", category = "Handwriting & Script", resFontId = R.font.caveat),
+        InstalledFont(id = "dancing_script", displayName = "DancingScript-Regular", category = "Handwriting & Script", resFontId = R.font.dancing_script),
+        InstalledFont(id = "great_vibes", displayName = "GreatVibes-Regular", category = "Handwriting & Script", resFontId = R.font.great_vibes),
+        InstalledFont(id = "lobster", displayName = "Lobster-Regular", category = "Handwriting & Script", resFontId = R.font.lobster),
+        InstalledFont(id = "pacifico", displayName = "Pacifico-Regular", category = "Handwriting & Script", resFontId = R.font.pacifico),
+        InstalledFont(id = "permanent_marker", displayName = "PermanentMarker-Regular", category = "Handwriting & Script", resFontId = R.font.permanent_marker),
+        InstalledFont(id = "sacramento", displayName = "Sacramento-Regular", category = "Handwriting & Script", resFontId = R.font.sacramento),
+        InstalledFont(id = "satisfy", displayName = "Satisfy-Regular", category = "Handwriting & Script", resFontId = R.font.satisfy),
 
-        // Mono, Modern & Multilingual
-        InstalledFont(id = "noto_sans_bengali", displayName = "NotoSansBengali-Regular", category = "Modern & Multilingual", resFontId = R.font.noto_sans_bengali),
-        InstalledFont(id = "grotesk", displayName = "SpaceGrotesk-Regular", category = "Modern & Multilingual", resFontId = R.font.space_grotesk),
-        InstalledFont(id = "jakarta", displayName = "PlusJakartaSans-Regular", category = "Modern & Multilingual", resFontId = R.font.plus_jakarta_sans),
-        InstalledFont(id = "mono", displayName = "JetBrainsMono-Regular", category = "Modern & Multilingual", resFontId = R.font.jetbrains_mono)
+        // Mono & Modern (4)
+        InstalledFont(id = "fira_code", displayName = "FiraCode-Regular", category = "Mono & Modern", resFontId = R.font.fira_code),
+        InstalledFont(id = "mono", displayName = "JetBrainsMono-Regular", category = "Mono & Modern", resFontId = R.font.jetbrains_mono),
+        InstalledFont(id = "jakarta", displayName = "PlusJakartaSans-Regular", category = "Mono & Modern", resFontId = R.font.plus_jakarta_sans),
+        InstalledFont(id = "grotesk", displayName = "SpaceGrotesk-Regular", category = "Mono & Modern", resFontId = R.font.space_grotesk)
     )
+
+    private fun assetBanglaFont(slug: String, displayName: String): InstalledFont =
+        InstalledFont(
+            id = "bn_$slug",
+            displayName = displayName,
+            category = "Bangla (Classic & Stylish)",
+            assetFontPath = "asset:fonts/bangla/$slug.ttf",
+            isUserFont = false,
+            formatLabel = "TTF"
+        )
+
+    fun builtInBanglaFonts(): List<InstalledFont> = listOf(
+        // Bangla Google Fonts (9)
+        InstalledFont(id = "anek_bangla", displayName = "Anek Bangla", category = "Bangla (Google Fonts)", resFontId = R.font.anek_bangla),
+        InstalledFont(id = "atma", displayName = "Atma", category = "Bangla (Google Fonts)", resFontId = R.font.atma),
+        InstalledFont(id = "baloo_da_2", displayName = "Baloo Da 2", category = "Bangla (Google Fonts)", resFontId = R.font.baloo_da_2),
+        InstalledFont(id = "galada", displayName = "Galada", category = "Bangla (Google Fonts)", resFontId = R.font.galada),
+        InstalledFont(id = "hind_siliguri", displayName = "Hind Siliguri", category = "Bangla (Google Fonts)", resFontId = R.font.hind_siliguri),
+        InstalledFont(id = "mina", displayName = "Mina", category = "Bangla (Google Fonts)", resFontId = R.font.mina),
+        InstalledFont(id = "noto_sans_bengali", displayName = "Noto Sans Bengali", category = "Bangla (Google Fonts)", resFontId = R.font.noto_sans_bengali),
+        InstalledFont(id = "noto_serif_bengali", displayName = "Noto Serif Bengali", category = "Bangla (Google Fonts)", resFontId = R.font.noto_serif_bengali),
+        InstalledFont(id = "tiro_bangla", displayName = "Tiro Bangla", category = "Bangla (Google Fonts)", resFontId = R.font.tiro_bangla),
+
+        // Bangla Classic & Stylish Unicode Fonts (51)
+        assetBanglaFont("adorsholipi", "AdorshoLipi"),
+        assetBanglaFont("aikya", "Aikya"),
+        assetBanglaFont("ajanta", "Ajanta"),
+        assetBanglaFont("akaash", "Akaash"),
+        assetBanglaFont("akhand", "Akhand"),
+        assetBanglaFont("alankar", "Alankar"),
+        assetBanglaFont("amar_bangla", "Amar Bangla"),
+        assetBanglaFont("anirban", "Anirban"),
+        assetBanglaFont("apona_lohit", "AponaLohit"),
+        assetBanglaFont("asavari", "Asavari"),
+        assetBanglaFont("ayan_poddo", "Ayan Poddo"),
+        assetBanglaFont("bangla", "Bangla"),
+        assetBanglaFont("banglar_venice", "Banglar Venice"),
+        assetBanglaFont("bankim", "Bankim"),
+        assetBanglaFont("basanti", "Basanti"),
+        assetBanglaFont("bensen_handwriting", "BenSen Handwriting"),
+        assetBanglaFont("bokul", "Bokul"),
+        assetBanglaFont("bornomala", "Bornomala"),
+        assetBanglaFont("bornopata", "Bornopata"),
+        assetBanglaFont("bornoporichay", "Bornoporichay"),
+        assetBanglaFont("boshonto", "Boshonto"),
+        assetBanglaFont("buriganga", "Buriganga"),
+        assetBanglaFont("charu_chandan", "Charu Chandan"),
+        assetBanglaFont("charulata", "Charulata"),
+        assetBanglaFont("charulipi", "Charulipi"),
+        assetBanglaFont("ekush", "Ekush"),
+        assetBanglaFont("ekushey_bangla", "Ekushey Bangla"),
+        assetBanglaFont("ekushey_durga", "Ekushey Durga"),
+        assetBanglaFont("ekushey_lal_sabuj", "Ekushey Lal Sabuj"),
+        assetBanglaFont("ekushey_lalsalu", "Ekushey Lalsalu"),
+        assetBanglaFont("ekushey_lohit", "Ekushey Lohit"),
+        assetBanglaFont("ekushey_mukto", "Ekushey Mukto"),
+        assetBanglaFont("ekushey_puja", "Ekushey Puja"),
+        assetBanglaFont("ekushey_punarbhaba", "Ekushey Punarbhaba"),
+        assetBanglaFont("ekushey_saraswatii", "Ekushey Saraswatii"),
+        assetBanglaFont("ekushey_sharifa", "Ekushey Sharifa"),
+        assetBanglaFont("ekushey_sumit", "Ekushey Sumit"),
+        assetBanglaFont("ekushey_sumon", "Ekushey Sumon"),
+        assetBanglaFont("kalpurush", "Kalpurush"),
+        assetBanglaFont("likhan", "Likhan"),
+        assetBanglaFont("lohit_bengali", "Lohit Bengali"),
+        assetBanglaFont("mukti_narrow", "Mukti Narrow"),
+        assetBanglaFont("rupali", "Rupali"),
+        assetBanglaFont("sagar", "Sagar"),
+        assetBanglaFont("shapla", "Shapla"),
+        assetBanglaFont("shonar_bangla", "Shonar Bangla"),
+        assetBanglaFont("siyam_rupali", "Siyam Rupali"),
+        assetBanglaFont("solaiman_lipi", "SolaimanLipi"),
+        assetBanglaFont("srijoni", "Srijoni"),
+        assetBanglaFont("sundori", "Sundori"),
+        assetBanglaFont("un_bangla", "UN Bangla")
+    )
+
+    fun builtInFonts(): List<InstalledFont> = builtInEnglishFonts() + builtInBanglaFonts()
 
     fun listAllFonts(context: Context): List<InstalledFont> {
         init(context)
@@ -466,28 +619,12 @@ object StudioAssetCache {
         val base = when {
             customFontPath.isNullOrBlank() || customFontPath == "sans" -> Typeface.SANS_SERIF
             customFontPath == "serif" -> Typeface.SERIF
-            customFontPath == "abeezee" -> loadResFont(R.font.abeezee)
-            customFontPath == "abril_fatface" -> loadResFont(R.font.abril_fatface)
-            customFontPath == "alegreya_sans_sc" -> loadResFont(R.font.alegreya_sans_sc)
-            customFontPath == "amaranth" || customFontPath == "amaranth_bold" -> loadResFont(R.font.amaranth)
-            customFontPath == "autour_one" -> loadResFont(R.font.autour_one)
-            customFontPath == "boogaloo" -> loadResFont(R.font.boogaloo)
-            customFontPath == "roboto" -> loadResFont(R.font.roboto)
-            customFontPath == "montserrat" -> loadResFont(R.font.montserrat)
-            customFontPath == "oswald" -> loadResFont(R.font.oswald)
-            customFontPath == "bebas_neue" -> loadResFont(R.font.bebas_neue)
-            customFontPath == "playfair_display" -> loadResFont(R.font.playfair_display)
-            customFontPath == "pacifico" -> loadResFont(R.font.pacifico)
-            customFontPath == "lobster" -> loadResFont(R.font.lobster)
-            customFontPath == "caveat" -> loadResFont(R.font.caveat)
-            customFontPath == "dancing_script" -> loadResFont(R.font.dancing_script)
-            customFontPath == "poppins" -> loadResFont(R.font.poppins)
-            customFontPath == "righteous" -> loadResFont(R.font.righteous)
-            customFontPath == "anton" -> loadResFont(R.font.anton)
-            customFontPath == "noto_sans_bengali" -> loadResFont(R.font.noto_sans_bengali)
-            customFontPath == "mono" -> loadResFont(R.font.jetbrains_mono) ?: Typeface.MONOSPACE
-            customFontPath == "grotesk" -> loadResFont(R.font.space_grotesk)
-            customFontPath == "jakarta" -> loadResFont(R.font.plus_jakarta_sans)
+            customFontPath.startsWith("asset:") -> loadAssetFont(customFontPath)
+            bundledResFontMap.containsKey(customFontPath) -> {
+                val resId = bundledResFontMap[customFontPath]!!
+                loadResFont(resId) ?: if (customFontPath == "mono") Typeface.MONOSPACE else null
+            }
+            customFontPath.startsWith("bn_") -> loadAssetFont("asset:fonts/bangla/${customFontPath.removePrefix("bn_")}.ttf")
             else -> loadFileFont(customFontPath)
         } ?: Typeface.SANS_SERIF
         return Typeface.create(base, effectiveStyle)
@@ -499,6 +636,15 @@ object StudioAssetCache {
         val ctx = appContext ?: return null
         val tf = runCatching { ResourcesCompat.getFont(ctx, resId) }.getOrNull() ?: return null
         fontCache[key] = tf
+        return tf
+    }
+
+    private fun loadAssetFont(assetKey: String): Typeface? {
+        fontCache[assetKey]?.let { return it }
+        val ctx = appContext ?: return null
+        val assetPath = assetKey.removePrefix("asset:")
+        val tf = runCatching { Typeface.createFromAsset(ctx.assets, assetPath) }.getOrNull() ?: return null
+        fontCache[assetKey] = tf
         return tf
     }
 

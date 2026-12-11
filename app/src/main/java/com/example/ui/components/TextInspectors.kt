@@ -26,6 +26,7 @@ import androidx.compose.material.icons.filled.FileUpload
 import androidx.compose.material.icons.filled.FormatAlignCenter
 import androidx.compose.material.icons.filled.FormatBold
 import androidx.compose.material.icons.filled.FormatItalic
+import androidx.compose.material.icons.filled.FormatUnderlined
 import androidx.compose.material.icons.filled.PhotoLibrary
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
@@ -108,6 +109,12 @@ fun TextInspectorContent(
                         leadingIcon = { Icon(Icons.Default.FormatItalic, null, modifier = Modifier.size(16.dp)) },
                         label = { Text("I") }
                     )
+                    FilterChip(
+                        selected = selected.textUnderline,
+                        onClick = { onUpdateElement { it.copy(textUnderline = !it.textUnderline) } },
+                        leadingIcon = { Icon(Icons.Default.FormatUnderlined, null, modifier = Modifier.size(16.dp)) },
+                        label = { Text("U") }
+                    )
                     TextAlignment.entries.forEach { align ->
                         val icon = when (align) {
                             TextAlignment.LEFT -> Icons.AutoMirrored.Filled.FormatAlignLeft
@@ -124,6 +131,9 @@ fun TextInspectorContent(
                 }
                 InlineSlider("Font Size", "${selected.fontSize.roundToInt()} px", selected.fontSize, 16f..220f) { v ->
                     onUpdateElement { it.copy(fontSize = v) }
+                }
+                InlineSlider("Text Padding", "${selected.textPaddingH.roundToInt()} px", selected.textPaddingH, 0f..140f) { v ->
+                    onUpdateElement { it.copy(textPaddingH = v) }
                 }
                 InlineSlider("Kerning (Letter Space)", String.format(Locale.US, "%.1f", selected.textLetterSpacing), selected.textLetterSpacing, -1f..6f) { v ->
                     onUpdateElement { it.copy(textLetterSpacing = v) }

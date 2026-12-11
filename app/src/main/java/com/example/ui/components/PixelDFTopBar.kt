@@ -373,7 +373,7 @@ fun PixelDFTopBar(
                         Box {
                             Surface(
                                 onClick = { editPopupExpanded = true },
-                                shape = RoundedCornerShape(3.dp),
+                                shape = CircleShape,
                                 color = Color.White,
                                 shadowElevation = 2.dp,
                                 modifier = Modifier
@@ -451,7 +451,7 @@ fun PixelDFTopBar(
 
                         Surface(
                             onClick = onDeleteSelected,
-                            shape = RoundedCornerShape(3.dp),
+                            shape = CircleShape,
                             color = Color.White,
                             shadowElevation = 2.dp,
                             modifier = Modifier

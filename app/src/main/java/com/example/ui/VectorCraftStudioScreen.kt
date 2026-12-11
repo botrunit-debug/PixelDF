@@ -409,6 +409,7 @@ fun VectorCraftStudioScreen(viewModel: VectorCraftViewModel) {
                             onOpenOnlineImage = { viewModel.openSheet(ActiveSheet.ONLINE_IMAGE) },
                             onOpenBgRemove = viewModel::openBackgroundRemoveTool,
                             onAutoRemoveBg = viewModel::autoRemoveBackgroundForSelected,
+                            onOpenQuotes = { viewModel.openSheet(ActiveSheet.QUOTES) },
                             modifier = Modifier.fillMaxSize()
                         )
 

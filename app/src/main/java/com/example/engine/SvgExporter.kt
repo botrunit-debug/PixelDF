@@ -217,11 +217,12 @@ object SvgExporter {
                     val escaped = el.text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
                     val weight = if (el.textBold) "bold" else "normal"
                     val fStyle = if (el.textItalic) "italic" else "normal"
+                    val deco = if (el.textUnderline) " text-decoration=\"underline\"" else ""
                     sb.append(
                         String.format(
                             Locale.US,
-                            "  <text x=\"%.2f\" y=\"%.2f\" font-size=\"%.2f\" font-family=\"sans-serif\" font-weight=\"%s\" font-style=\"%s\" letter-spacing=\"%.2f\" %s>%s</text>\n",
-                            el.x, el.y, el.fontSize, weight, fStyle, el.textLetterSpacing, common, escaped
+                            "  <text x=\"%.2f\" y=\"%.2f\" font-size=\"%.2f\" font-family=\"sans-serif\" font-weight=\"%s\" font-style=\"%s\" letter-spacing=\"%.2f\"%s %s>%s</text>\n",
+                            el.x, el.y, el.fontSize, weight, fStyle, el.textLetterSpacing, deco, common, escaped
                         )
                     )
                 }
@@ -769,6 +770,7 @@ object PngExporter {
         val textPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             textSize = el.fontSize
             typeface = resolvedTypeface
+            isUnderlineText = el.textUnderline
             letterSpacing = el.textLetterSpacing * 0.05f
             alpha = alphaInt
             if (el.style.fillMode != FillMode.NONE) {
@@ -856,6 +858,7 @@ object PngExporter {
                     val strokePaint = buildStrokePaint(el.style, alphaInt).apply {
                         textSize = el.fontSize
                         typeface = resolvedTypeface
+                        isUnderlineText = el.textUnderline
                         letterSpacing = el.textLetterSpacing * 0.05f
                     }
                     canvas.drawText(line, lineX, lineY, strokePaint)

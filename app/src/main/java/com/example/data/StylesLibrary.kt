@@ -182,6 +182,76 @@ object StylesLibrary {
                     textureId = null
                 )
             )
+        },
+        TextStylePreset("meme_bold", "Meme Bold", 0xFF334155L) { el ->
+            el.copy(
+                textBold = true,
+                textDepth3D = 0f,
+                textBgColor = null,
+                style = el.style.copy(
+                    fillMode = FillMode.SOLID,
+                    fillColor = 0xFFFFFFFFL,
+                    strokeColor = 0xFF000000L,
+                    strokeWidth = 8f,
+                    dropShadow = true,
+                    shadowRadius = 8f,
+                    textureId = null
+                )
+            )
+        },
+        TextStylePreset("crimson_3d", "3D Crimson", 0xFF18181BL) { el ->
+            el.copy(
+                textBold = true,
+                textDepth3D = 14f,
+                textDepth3DColor = 0xFF7F1D1DL,
+                style = el.style.copy(
+                    fillMode = FillMode.LINEAR_GRADIENT,
+                    fillColor = 0xFFFCA5A5L,
+                    gradientEndColor = 0xFFDC2626L,
+                    gradientAngle = 90f,
+                    strokeColor = 0xFFFFFFFFL,
+                    strokeWidth = 3f,
+                    shadow3dEnabled = true,
+                    shadow3dOffsetY = 28f,
+                    textureId = null
+                )
+            )
+        },
+        TextStylePreset("retro_cream", "Retro Cream", 0xFF2B2D42L) { el ->
+            el.copy(
+                textBold = true,
+                textItalic = true,
+                textDepth3D = 8f,
+                textDepth3DColor = 0xFF8D99AEL,
+                style = el.style.copy(
+                    fillMode = FillMode.SOLID,
+                    fillColor = 0xFFFDF0D5L,
+                    strokeColor = 0xFFD90429L,
+                    strokeWidth = 4f,
+                    dropShadow = true,
+                    shadowRadius = 12f,
+                    textureId = null
+                )
+            )
+        },
+        TextStylePreset("glass_cyan", "Glass Cyan", 0xFF0B1324L) { el ->
+            el.copy(
+                textBold = true,
+                textDepth3D = 0f,
+                style = el.style.copy(
+                    fillMode = FillMode.LINEAR_GRADIENT,
+                    fillColor = 0xFFE0F2FEL,
+                    gradientEndColor = 0xFF38BDF8L,
+                    gradientAngle = 120f,
+                    strokeColor = 0xFFFFFFFFL,
+                    strokeWidth = 2.5f,
+                    innerShadow = true,
+                    dropShadow = true,
+                    shadowRadius = 18f,
+                    reflectionEnabled = true,
+                    textureId = null
+                )
+            )
         }
     )
 
@@ -202,7 +272,13 @@ object StylesLibrary {
         StudioBackgroundPreset("ocean_deep", "Ocean Teal", 0xFF06D6A0L, 0xFF1D3557L, true),
         StudioBackgroundPreset("parchment", "Warm Paper", 0xFFFDF6ECL, 0xFFF5E6CAL, true),
         StudioBackgroundPreset("royal_purple", "Royal Velvet", 0xFF7209B7L, 0xFF1E1B4BL, true),
-        StudioBackgroundPreset("obsidian", "Obsidian", 0xFF090D16L, null, false)
+        StudioBackgroundPreset("obsidian", "Obsidian", 0xFF090D16L, null, false),
+        StudioBackgroundPreset("carbon_dark", "Carbon Dark", 0xFF263238L, 0xFF10171AL, true),
+        StudioBackgroundPreset("bokeh_amber", "Bokeh Gold", 0xFFF59E0BL, 0xFF78350FL, true),
+        StudioBackgroundPreset("emerald_mist", "Emerald Mist", 0xFF10B981L, 0xFF064E3BL, true),
+        StudioBackgroundPreset("crimson_night", "Crimson Night", 0xFFE11D48L, 0xFF4C0519L, true),
+        StudioBackgroundPreset("cool_slate", "Cool Slate", 0xFF64748BL, 0xFF1E293BL, false),
+        StudioBackgroundPreset("soft_sky", "Soft Sky", 0xFFBAE6FDL, 0xFF0284C7L, true)
     )
 
     val shapeCatalog: List<ShapeLibraryItem> = listOf(

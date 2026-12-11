@@ -60,24 +60,26 @@ class VectorEngineTest {
     @Test
     fun `starter templates contain valid vector elements`() {
         val templates = TemplateFactory.starterDocuments()
-        assertEquals(6, templates.size)
+        assertEquals(12, templates.size)
         assertTrue(templates.all { it.elements.isNotEmpty() })
         assertEquals("Default", templates.first().title)
     }
 
     @Test
     fun `quotes library and blend modes are populated`() {
-        assertTrue(QuotesLibrary.quotes.size >= 10)
+        assertTrue(QuotesLibrary.quotes.size >= 20)
+        assertTrue(QuotesLibrary.categories.contains("Bangla"))
         assertTrue(BlendModeType.entries.contains(BlendModeType.MULTIPLY))
         assertEquals("New Text", VectorElement(name = "T", type = ShapeType.TEXT).text)
     }
 
     @Test
     fun `styles library presets and shape catalog build valid elements`() {
-        assertEquals(8, StylesLibrary.textStyles.size)
+        assertEquals(12, StylesLibrary.textStyles.size)
         assertEquals(6, StylesLibrary.texturePresets.size)
-        assertEquals(8, StylesLibrary.backgroundPresets.size)
+        assertEquals(14, StylesLibrary.backgroundPresets.size)
         assertEquals(14, StylesLibrary.shapeCatalog.size)
+        assertEquals(16, com.example.data.StickerLibrary.presets.size)
 
         val baseText = VectorElement(name = "Sample", type = ShapeType.TEXT)
         val goldText = StylesLibrary.textStyles.first { it.id == "gold_3d" }.applyTo(baseText)
@@ -161,6 +163,7 @@ class VectorEngineTest {
         assertEquals(0f, el.cropTop, 0.001f)
         assertEquals(1f, el.cropRight, 0.001f)
         assertEquals(1f, el.cropBottom, 0.001f)
+        assertFalse(el.textUnderline)
         assertNotNull(el.id)
     }
 

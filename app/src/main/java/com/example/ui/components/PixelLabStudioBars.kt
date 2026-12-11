@@ -58,6 +58,7 @@ import androidx.compose.material.icons.filled.Flip
 import androidx.compose.material.icons.filled.FolderOpen
 import androidx.compose.material.icons.filled.FontDownload
 import androidx.compose.material.icons.filled.FormatColorFill
+import androidx.compose.material.icons.filled.FormatQuote
 import androidx.compose.material.icons.filled.FormatSize
 import androidx.compose.material.icons.filled.Gesture
 import androidx.compose.material.icons.filled.Gradient
@@ -620,6 +621,7 @@ fun PixelLabFloatingPopupOverlay(
     onOpenOnlineImage: () -> Unit,
     onOpenBgRemove: () -> Unit,
     onAutoRemoveBg: () -> Unit,
+    onOpenQuotes: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     if (!uiState.tabPopupVisible && uiState.activeInlinePanel == InlineInspectorPanel.NONE) return
@@ -706,13 +708,17 @@ fun PixelLabFloatingPopupOverlay(
                     val tools = buildList {
                         add(FloatingToolSpec("Add Text", Icons.Default.Add, highlighted = true, onClick = onAddText, tag = "ribbon_add_text"))
                         add(FloatingToolSpec("Font", Icons.Default.FontDownload, highlighted = true, onClick = onOpenFontPicker, tag = "ribbon_font_picker"))
+                        add(FloatingToolSpec("Quotes", Icons.Default.FormatQuote, onClick = onOpenQuotes, tag = "ribbon_quotes"))
                         if (isTextSelected) {
                             add(FloatingToolSpec("Edit", Icons.Default.Edit, onClick = onEditSelectedText, tag = "ribbon_edit_text"))
                             add(FloatingToolSpec("Styles", Icons.Default.Style, onClick = { onToggleInlinePanel(InlineInspectorPanel.TEXT_STYLES) }))
-                            add(FloatingToolSpec("Size/Align", Icons.Default.FormatSize, onClick = { onToggleInlinePanel(InlineInspectorPanel.TEXT_FORMAT) }))
+                            add(FloatingToolSpec("Size/Style", Icons.Default.FormatSize, onClick = { onToggleInlinePanel(InlineInspectorPanel.TEXT_FORMAT) }))
                             add(FloatingToolSpec("Text BG", Icons.Default.Wallpaper, onClick = { onToggleInlinePanel(InlineInspectorPanel.TEXT_BG) }))
                             add(FloatingToolSpec("Curve", Icons.Default.Gesture, onClick = { onToggleInlinePanel(InlineInspectorPanel.TEXT_CURVE) }))
                             add(FloatingToolSpec("3D Text", Icons.Default.ViewInAr, onClick = { onToggleInlinePanel(InlineInspectorPanel.TEXT_3D_PERSPECTIVE) }))
+                            add(FloatingToolSpec("3D Rotate", Icons.Default.ViewInAr, onClick = { onToggleInlinePanel(InlineInspectorPanel.ROTATE_3D) }))
+                            add(FloatingToolSpec("Emboss", Icons.Default.Tonality, onClick = { onToggleInlinePanel(InlineInspectorPanel.EMBOSS_INNER) }))
+                            add(FloatingToolSpec("3D Shadow", Icons.Default.BlurOn, onClick = { onToggleInlinePanel(InlineInspectorPanel.SHADOW_3D_REFLECT) }))
                         }
                         add(FloatingToolSpec("Color", Icons.Default.FormatColorFill, onClick = { onToggleInlinePanel(InlineInspectorPanel.COLOR) }, tag = "ribbon_color"))
                         add(FloatingToolSpec("Gradient", Icons.Default.Gradient, onClick = { onToggleInlinePanel(InlineInspectorPanel.GRADIENT) }))
@@ -721,6 +727,15 @@ fun PixelLabFloatingPopupOverlay(
                         add(FloatingToolSpec("Shadow", Icons.Default.BlurOn, onClick = { onToggleInlinePanel(InlineInspectorPanel.SHADOW) }))
                         add(FloatingToolSpec("Position", Icons.Default.OpenWith, onClick = { onToggleInlinePanel(InlineInspectorPanel.POSITION_NUDGE) }))
                         add(FloatingToolSpec("Align", Icons.Default.AlignHorizontalCenter, onClick = { onToggleInlinePanel(InlineInspectorPanel.ALIGN) }))
+                        if (isTextSelected) {
+                            add(FloatingToolSpec("Opacity", Icons.Default.Opacity, onClick = { onToggleInlinePanel(InlineInspectorPanel.OPACITY) }))
+                            add(FloatingToolSpec("Rotate", Icons.AutoMirrored.Filled.RotateRight, onClick = { onToggleInlinePanel(InlineInspectorPanel.ROTATE_FLIP) }))
+                            add(FloatingToolSpec("Mask", Icons.Default.Layers, onClick = { onToggleInlinePanel(InlineInspectorPanel.BLEND_MASK) }))
+                            add(FloatingToolSpec("To Front", Icons.Default.KeyboardArrowUp, onClick = { onMoveSelectedLayer(true) }))
+                            add(FloatingToolSpec("To Back", Icons.Default.KeyboardArrowDown, onClick = { onMoveSelectedLayer(false) }))
+                            add(FloatingToolSpec("Copy", Icons.Default.ContentCopy, onClick = onDuplicateSelected))
+                            add(FloatingToolSpec("Delete", Icons.Default.DeleteOutline, danger = true, onClick = onDeleteSelected))
+                        }
                     }
                     AdaptiveFloatingToolsLayout(
                         isVertical = isVertical,
@@ -765,6 +780,13 @@ fun PixelLabFloatingPopupOverlay(
                         if (sel != null && sel.type != ShapeType.PATH && sel.type != ShapeType.TEXT && sel.type != ShapeType.IMAGE) {
                             add(FloatingToolSpec("To Nodes", Icons.Default.AutoFixHigh, onClick = onConvertToPath))
                         }
+                        if (uiState.selectedIds.isNotEmpty()) {
+                            add(FloatingToolSpec("Opacity", Icons.Default.Opacity, onClick = { onToggleInlinePanel(InlineInspectorPanel.OPACITY) }))
+                            add(FloatingToolSpec("To Front", Icons.Default.KeyboardArrowUp, onClick = { onMoveSelectedLayer(true) }))
+                            add(FloatingToolSpec("To Back", Icons.Default.KeyboardArrowDown, onClick = { onMoveSelectedLayer(false) }))
+                            add(FloatingToolSpec("Copy", Icons.Default.ContentCopy, onClick = onDuplicateSelected))
+                            add(FloatingToolSpec("Delete", Icons.Default.DeleteOutline, danger = true, onClick = onDeleteSelected))
+                        }
                         add(FloatingToolSpec("Pan", Icons.Default.PanTool, active = uiState.activeTool == EditorTool.HAND, onClick = { onSelectTool(EditorTool.HAND) }))
                     }
                     AdaptiveFloatingToolsLayout(
@@ -778,6 +800,9 @@ fun PixelLabFloatingPopupOverlay(
                     val tools = buildList {
                         add(FloatingToolSpec("Shadow", Icons.Default.BlurOn, onClick = { onToggleInlinePanel(InlineInspectorPanel.SHADOW) }))
                         add(FloatingToolSpec("BG Remove", Icons.Default.AutoFixHigh, onClick = onOpenBgRemove))
+                        if (sel?.type == ShapeType.IMAGE) {
+                            add(FloatingToolSpec("Img Filters", Icons.Default.Tune, highlighted = true, onClick = { onToggleInlinePanel(InlineInspectorPanel.IMAGE_ADJUST) }))
+                        }
                         add(FloatingToolSpec("Emboss", Icons.Default.Tonality, onClick = { onToggleInlinePanel(InlineInspectorPanel.EMBOSS_INNER) }))
                         add(FloatingToolSpec("3D Rotate", Icons.Default.ViewInAr, onClick = { onToggleInlinePanel(InlineInspectorPanel.ROTATE_3D) }))
                         add(FloatingToolSpec("3D Shadow", Icons.Default.BlurOn, onClick = { onToggleInlinePanel(InlineInspectorPanel.SHADOW_3D_REFLECT) }))

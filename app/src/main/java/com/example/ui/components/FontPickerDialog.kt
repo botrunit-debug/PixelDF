@@ -2,6 +2,7 @@ package com.example.ui.components
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -19,6 +20,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.selection.LocalTextSelectionColors
@@ -93,6 +95,7 @@ fun FontPickerDialog(
     }
 
     var selectedTab by remember { mutableIntStateOf(0) } // 0 = FONTS, 1 = MY FONTS, 2 = RECENT
+    var scriptFilter by remember { mutableIntStateOf(0) } // 0 = All, 1 = Bangla, 2 = English
     var selectedFont by remember { mutableStateOf(initialSelected) }
     var previewText by remember { mutableStateOf(initialText.ifBlank { "New Text" }) }
 
@@ -107,9 +110,23 @@ fun FontPickerDialog(
         )
     }
 
-    val categorizedBuiltIn = remember(builtInFonts) {
-        builtInFonts.groupBy { it.category }
+    val banglaBuiltIn = remember(builtInFonts) {
+        builtInFonts.filter { it.category.startsWith("Bangla") }
     }
+    val englishBuiltIn = remember(builtInFonts) {
+        builtInFonts.filterNot { it.category.startsWith("Bangla") }
+    }
+    val filteredBuiltIn = remember(builtInFonts, banglaBuiltIn, englishBuiltIn, scriptFilter) {
+        when (scriptFilter) {
+            1 -> banglaBuiltIn
+            2 -> englishBuiltIn
+            else -> builtInFonts
+        }
+    }
+    val categorizedBuiltIn = remember(filteredBuiltIn) {
+        filteredBuiltIn.groupBy { it.category }
+    }
+    val fontsListState = rememberLazyListState()
 
     Dialog(
         onDismissRequest = onDismiss,
@@ -205,19 +222,69 @@ fun FontPickerDialog(
                 ) {
                     when (selectedTab) {
                         0 -> {
-                            LazyColumn(modifier = Modifier.fillMaxSize()) {
-                                categorizedBuiltIn.forEach { (categoryName, fonts) ->
-                                    item(key = "cat_$categoryName") {
-                                        CategoryBannerHeader(categoryName)
+                            Column(modifier = Modifier.fillMaxSize()) {
+                                Row(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .background(Color(0xFFF5F7FA))
+                                        .padding(horizontal = 8.dp, vertical = 6.dp),
+                                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                                ) {
+                                    val filters = listOf(
+                                        Triple(0, "All (${builtInFonts.size})", "font_filter_all"),
+                                        Triple(1, "Bangla (${banglaBuiltIn.size})", "font_filter_bangla"),
+                                        Triple(2, "English (${englishBuiltIn.size})", "font_filter_english")
+                                    )
+                                    filters.forEach { (idx, label, tag) ->
+                                        val active = scriptFilter == idx
+                                        Box(
+                                            modifier = Modifier
+                                                .weight(1f)
+                                                .height(30.dp)
+                                                .background(
+                                                    color = if (active) PixelFontTabAccent else Color.White,
+                                                    shape = RoundedCornerShape(2.dp)
+                                                )
+                                                .border(
+                                                    width = 1.dp,
+                                                    color = if (active) PixelFontTabAccent else Color(0xFFD0D7DE),
+                                                    shape = RoundedCornerShape(2.dp)
+                                                )
+                                                .clickable { scriptFilter = idx }
+                                                .testTag(tag),
+                                            contentAlignment = Alignment.Center
+                                        ) {
+                                            Text(
+                                                text = label,
+                                                fontSize = 11.5.sp,
+                                                fontWeight = if (active) FontWeight.SemiBold else FontWeight.Medium,
+                                                color = if (active) Color.White else Color(0xFF424242),
+                                                maxLines = 1,
+                                                overflow = TextOverflow.Ellipsis
+                                            )
+                                        }
                                     }
-                                    items(fonts, key = { it.id }) { font ->
-                                        val isSelected = (font.assetFontPath ?: font.id) ==
-                                            (selectedFont.assetFontPath ?: selectedFont.id)
-                                        PixelLabFontRow(
-                                            font = font,
-                                            selected = isSelected,
-                                            onClick = { selectedFont = font }
-                                        )
+                                }
+                                HorizontalDivider(color = PixelFontDividerGray, thickness = 1.dp)
+                                LazyColumn(
+                                    state = fontsListState,
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .fillMaxWidth()
+                                ) {
+                                    categorizedBuiltIn.forEach { (categoryName, fonts) ->
+                                        item(key = "cat_$categoryName") {
+                                            CategoryBannerHeader("$categoryName (${fonts.size})")
+                                        }
+                                        items(fonts, key = { it.id }) { font ->
+                                            val isSelected = (font.assetFontPath ?: font.id) ==
+                                                (selectedFont.assetFontPath ?: selectedFont.id)
+                                            PixelLabFontRow(
+                                                font = font,
+                                                selected = isSelected,
+                                                onClick = { selectedFont = font }
+                                            )
+                                        }
                                     }
                                 }
                             }
@@ -473,10 +540,15 @@ private fun PixelLabFontRow(
                     modifier = Modifier.align(Alignment.CenterStart)
                 )
             }
+            val rowLabel = if (font.category.startsWith("Bangla")) {
+                "${font.displayName}  •  বাংলা কখগ"
+            } else {
+                font.displayName
+            }
             Text(
-                text = font.displayName,
+                text = rowLabel,
                 fontFamily = rowFontFamily,
-                fontSize = 18.sp,
+                fontSize = 17.sp,
                 color = if (selected) Color(0xFF0288D1) else Color(0xFF5F5F5F),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
